@@ -1,0 +1,109 @@
+---
+// Real response curves from the price-discovery repo (report.py), drawn at build time.
+import data from '../data/priceDiscovery.json';
+
+interface Props {
+  labels: Record<string, string>;
+}
+const { labels } = Astro.props;
+
+const W = 560, H = 260, L = 44, R = 16, T = 16, B = 40;
+const x0 = data.tau[0], x1 = data.tau[data.tau.length - 1];
+const yMin = -0.5, yMax = 5;
+const x = (t: number) => L + ((t - x0) / (x1 - x0)) * (W - L - R);
+const y = (v: number) => T + ((yMax - v) / (yMax - yMin)) * (H - T - B);
+const path = (vs: number[]) => 'M' + vs.map((v, i) => `${x(data.tau[i]).toFixed(1)},${y(v).toFixed(1)}`).join('L');
+
+// half-way point: first offset where the curve reaches half of its value at +20 s
+const half = (vs: number[]) => {
+  const target = vs[data.tau.indexOf(20)] / 2;
+  const i = vs.findIndex((v, k) => data.tau[k] >= 0 && v >= target);
+  return { t: data.tau[i], v: vs[i] };
+};
+const hk = half(data.kalshi), hp = half(data.poly);
+const xt = [-20, 0, 20, 40, 60], yt = [0, 1, 2, 3, 4, 5];
+---
+
+<figure class="pd">
+  <figcaption class="mono">{labels.title}</figcaption>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={labels.title}>
+    {yt.map((v) => (
+      <g>
+        <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} class="grid" />
+        <text x={L - 8} y={y(v) + 4} text-anchor="end">{v}</text>
+      </g>
+    ))}
+    {xt.map((t) => <text x={x(t)} y={H - B + 18} text-anchor="middle">{t > 0 ? `+${t}` : t}</text>)}
+    <line x1={x(0)} x2={x(0)} y1={T} y2={H - B} class="zero" />
+    <path d={path(data.poly)} class="s-amber" />
+    <path d={path(data.kalshi)} class="s-blue" />
+    <circle cx={x(hk.t)} cy={y(hk.v)} r="4" class="d-blue" />
+    <circle cx={x(hp.t)} cy={y(hp.v)} r="4" class="d-amber" />
+    <text x={x(hk.t) - 8} y={y(hk.v) - 8} text-anchor="end" class="lab-blue">Kalshi · {labels.half} {hk.t}s</text>
+    <text x={x(hp.t) + 8} y={y(hp.v) + 16} class="lab-amber">Polymarket · {labels.half} {hp.t}s</text>
+    <text x={(L + W - R) / 2} y={H - 4} text-anchor="middle" class="axis-label">{labels.x}</text>
+    <text x={12} y={(T + H - B) / 2} text-anchor="middle" transform={`rotate(-90 12 ${(T + H - B) / 2})`} class="axis-label">{labels.y}</text>
+  </svg>
+  <p class="note mono">{labels.note}</p>
+</figure>
+
+<style>
+  .pd {
+    margin: 0;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+  }
+  figcaption,
+  .note {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .note {
+    margin: 0.4rem 0 0;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-top: 0.5rem;
+  }
+  text {
+    font-size: 11px;
+    fill: var(--muted);
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  .axis-label {
+    font-size: 11px;
+  }
+  .grid {
+    stroke: var(--line);
+  }
+  .zero {
+    stroke: var(--line-strong);
+    stroke-dasharray: 3 3;
+  }
+  path {
+    fill: none;
+    stroke-width: 2.2;
+  }
+  .s-blue {
+    stroke: #3987e5;
+  }
+  .s-amber {
+    stroke: var(--accent);
+  }
+  .d-blue {
+    fill: #3987e5;
+  }
+  .d-amber {
+    fill: var(--accent);
+  }
+  .lab-blue {
+    fill: #3987e5;
+  }
+  .lab-amber {
+    fill: var(--accent);
+  }
+</style>

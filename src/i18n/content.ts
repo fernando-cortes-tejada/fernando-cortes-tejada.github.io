@@ -95,6 +95,7 @@ export const links = {
   tobit: '/docs/Tobit_mean_regression_working_paper.pdf',
   tobitCode: 'https://github.com/fernando-cortes-tejada/tobit_mean_regression',
   surebets: 'https://github.com/fernando-cortes-tejada/nba-surebets',
+  priceDiscovery: 'https://github.com/fernando-cortes-tejada/price-discovery',
 };
 
 const authorsPaper = 'L. Roa, A. Correa-Bahnsen, G. Suarez, F. Cortés-Tejada, M. A. Luque, C. Bravo';
@@ -141,6 +142,23 @@ export const content = {
       prev: 'Previous',
       next: 'Next',
       projects: [
+        {
+          id: 'pricediscovery',
+          org: 'Research project',
+          years: '2026',
+          title: 'Who prices the news first: Kalshi vs Polymarket',
+          teaser: 'Every trade on both prediction markets lined up against ESPN play-by-play for 59 NBA games: Kalshi reprices a basket about 3 seconds sooner.',
+          headline: 'Kalshi first in 58/59 games',
+          summary: 'Lined up every Kalshi and Polymarket trade with ESPN play-by-play for 59 NBA games and measured how fast each venue reprices after an isolated basket. Both end up moving about 4–5¢ on a $1 contract; Kalshi gets half-way in 1 second and Polymarket in 4. Polymarket trades far less often, so part of the gap may be stale prices; recording both order books live is the next step.',
+          methods: ['Event study', 'Bootstrap', 'Python', 'pandas', 'REST APIs'],
+          metrics: [
+            { value: '1s vs 4s', label: 'to half of the price move' },
+            { value: '58 / 59', label: 'games where Kalshi moved first' },
+            { value: '2.5M', label: 'trades analyzed' },
+          ],
+          links: [{ label: 'Code and results on GitHub', href: links.priceDiscovery }],
+          viz: { title: 'Average price move after a basket', x: 'seconds from ESPN timestamp', y: '¢ toward the scoring team', half: 'half-way', note: 'Real data: 59 NBA games, 9–16 Nov 2026, about 1,840 baskets' },
+        },
         {
           id: 'surebets',
           org: 'Side project',
@@ -518,6 +536,23 @@ export const content = {
       prev: 'Anterior',
       next: 'Siguiente',
       projects: [
+        {
+          id: 'pricediscovery',
+          org: 'Proyecto de investigación',
+          years: '2026',
+          title: '¿Quién pone precio primero a la noticia? Kalshi vs Polymarket',
+          teaser: 'Cada trade de ambos mercados de predicción alineado con el play-by-play de ESPN en 59 partidos de la NBA: Kalshi ajusta el precio tras una canasta unos 3 segundos antes.',
+          headline: 'Kalshi primero en 58/59 partidos',
+          summary: 'Alineé cada trade de Kalshi y Polymarket con el play-by-play de ESPN en 59 partidos de la NBA y medí qué tan rápido cada mercado ajusta el precio tras una canasta aislada. Ambos terminan moviéndose unos 4–5¢ en un contrato de $1; Kalshi llega a la mitad del ajuste en 1 segundo y Polymarket en 4. Polymarket opera mucho menos, así que parte de la diferencia puede ser precios desactualizados; el siguiente paso es registrar ambos libros de órdenes en vivo.',
+          methods: ['Estudio de eventos', 'Bootstrap', 'Python', 'pandas', 'APIs REST'],
+          metrics: [
+            { value: '1s vs 4s', label: 'hasta la mitad del ajuste' },
+            { value: '58 / 59', label: 'partidos con Kalshi primero' },
+            { value: '2.5M', label: 'trades analizados' },
+          ],
+          links: [{ label: 'Código y resultados en GitHub', href: links.priceDiscovery }],
+          viz: { title: 'Movimiento promedio del precio tras una canasta', x: 'segundos desde la marca de ESPN', y: '¢ hacia el equipo que anota', half: 'mitad', note: 'Datos reales: 59 partidos de la NBA, 9–16 nov 2026, unas 1,840 canastas' },
+        },
         {
           id: 'surebets',
           org: 'Proyecto personal',

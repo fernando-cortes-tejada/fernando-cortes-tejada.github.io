@@ -3,6 +3,8 @@ import { content, type Lang } from '../i18n/content';
 import ArbCalc from './ArbCalc.astro';
 import ThesisModel from './ThesisModel.astro';
 import Ifrs9 from './Ifrs9.astro';
+import PriceDiscoveryChart from './PriceDiscoveryChart.astro';
+import pdData from '../data/priceDiscovery.json';
 
 interface Props {
   lang: Lang;
@@ -15,7 +17,7 @@ const vizData = Object.fromEntries(t.projects.map((p) => [p.id, p.viz]));
 const ext = (href: string) => (href.startsWith('#') ? {} : { target: '_blank', rel: 'noopener' });
 
 // one list for production work and research; quant-heaviest first
-const ORDER = ['thesis', 'origination', 'surebets', 'ifrs9', 'fraud', 'docAi', 'valuation', 'tobit'];
+const ORDER = ['thesis', 'pricediscovery', 'origination', 'surebets', 'ifrs9', 'fraud', 'docAi', 'valuation', 'tobit'];
 type Card = {
   key: string;
   kind: 'project' | 'pub';
@@ -36,6 +38,9 @@ const cards: Card[] = ORDER.map((key) => {
 
 // small static previews drawn at build time; the interactive versions open in the dialog
 const rand = (seed: number) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+// real response curves (cents) for the price-discovery card
+const pdx = (t: number) => 16 + ((t + 20) / 80) * 192;
+const pdLine = (vs: number[]) => line(vs.map((v, i) => [pdx(pdData.tau[i]), 92 - (v / 5) * 78] as [number, number]));
 const line = (pts: [number, number][]) => 'M' + pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join('L');
 const r = rand(11);
 const thesis = Array.from({ length: 14 }, (_, i) => {
@@ -97,6 +102,14 @@ const odds = line(Array.from({ length: 40 }, (_, k) => {
                   <svg viewBox="0 0 224 100">
                     <path d={pd(0.55)} class="s-blue" />
                     <path d={pd(0.95)} class="s-amber" />
+                    <line x1="16" x2="208" y1="92" y2="92" class="axis" />
+                  </svg>
+                )}
+                {c.key === 'pricediscovery' && (
+                  <svg viewBox="0 0 224 100">
+                    <line x1={pdx(0)} x2={pdx(0)} y1="10" y2="92" class="dash" />
+                    <path d={pdLine(pdData.poly)} class="s-amber" />
+                    <path d={pdLine(pdData.kalshi)} class="s-blue" />
                     <line x1="16" x2="208" y1="92" y2="92" class="axis" />
                   </svg>
                 )}
@@ -183,10 +196,14 @@ const odds = line(Array.from({ length: 40 }, (_, k) => {
                 <div class="embed">
                   <Ifrs9 lang={lang} />
                 </div>
+              ) : p.id === 'pricediscovery' ? (
+                <div class="embed">
+                  <PriceDiscoveryChart labels={p.viz} />
+                </div>
               ) : (
                 <div class="stage viz-stage" data-stage />
               )}
-              {p.id !== 'docAi' && <p class="synthetic mono">{t.illustrative}</p>}
+              {p.id !== 'docAi' && p.id !== 'pricediscovery' && <p class="synthetic mono">{t.illustrative}</p>}
               {p.deep ? (
                 <div class="story">{p.deep.story.map((x) => <p>{x}</p>)}</div>
               ) : (
