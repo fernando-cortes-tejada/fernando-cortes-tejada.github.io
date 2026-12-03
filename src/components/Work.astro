@@ -14,8 +14,8 @@ const vizData = Object.fromEntries(t.projects.map((p) => [p.id, p.viz]));
 // documents and outside sites open in a new tab so the page (and an open dialog) stays put
 const ext = (href: string) => (href.startsWith('#') ? {} : { target: '_blank', rel: 'noopener' });
 
-// one list for production work and research, ordered by impact
-const ORDER = ['origination', 'thesis', 'surebets', 'ifrs9', 'fraud', 'docAi', 'valuation', 'tobit'];
+// one list for production work and research; quant-heaviest first
+const ORDER = ['thesis', 'origination', 'surebets', 'ifrs9', 'fraud', 'docAi', 'valuation', 'tobit'];
 type Card = {
   key: string;
   kind: 'project' | 'pub';
