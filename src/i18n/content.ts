@@ -113,7 +113,7 @@ export const content = {
       credentials: ['Harvard MS/MBA candidate, 2028', 'MS Statistics, summa cum laude', 'BS Physics, magna cum laude'],
       role: 'Quant Research & Trading | Machine Learning',
       pitch:
-        'I put prices on risk with statistics: probability of default, expected credit loss, home values, mispriced odds. Then I take the models to production and build the systems that run them.',
+        'I’ve published credit-risk research (100+ citations), written a Bayesian modeling thesis, put real-time pricing, fraud and credit models into production, and built an automated arbitrage engine run with real money.',
       seeking: 'Seeking Summer 2027 internships in quantitative research and trading',
       cv: 'Download CV',
       viz: {
@@ -279,8 +279,8 @@ export const content = {
         {
           viz: 'thesis',
           vizLabels: { title: 'Credit-card utilization paths', raw: 'Raw paths', clustered: 'Clustered', month: 'm', cluster: 'Cluster', defaultRate: 'default rate', note: 'Synthetic paths with the same structure as the thesis data' },
-          headline: 'Beat logit out of sample',
-          short: 'A Bayesian model that clusters 12-month credit-card utilization paths and predicts default from the cluster. MCMC in JAGS.',
+          headline: 'AUC 0.86 vs 0.80 for logit',
+          short: 'Zero-one inflated beta mixed models with latent clusters jointly model 12-month credit-card utilization and default. MCMC in JAGS, selected by DIC.',
           kind: 'MS thesis · LACSC 2021 talk',
           cardTitle: 'Bayesian clustering of credit-card paths to predict default',
           title: 'Jointly modelling cluster-dependent profiles of fractional and binary variables from a Bayesian point of view',
@@ -292,7 +292,7 @@ export const content = {
             story: [
               'Banks usually predict default with a logistic regression on a snapshot of the client. But the credit-card utilization ratio is observed every month, and its trend and shape carry information. It is also awkward to model: it lives in [0, 1] and often sits exactly at 0 (card unused) or 1 (line maxed out).',
               'I proposed a joint Bayesian model. Clients belong to latent clusters; within each cluster, monthly utilization follows a beta-inflated mean regression with a random effect per client, and the probability of default depends on the cluster. A new client is scored by weighting each cluster’s default rate by how well their path fits it. Estimated by MCMC in JAGS.',
-              'In simulation it recovered the true parameters, while the usual workaround of squeezing the data into (0, 1) did not, and its out-of-sample AUC was 0.85 against 0.73 for logistic regression. On 12 months of real card data, DIC chose two clusters: one where utilization falls over the year, and one where it climbs toward the limit and defaults more often (58% vs 42%).',
+              'In simulation it recovered the true parameters, while the usual workaround of squeezing the data into (0, 1) did not, and its out-of-sample AUC was 0.86 against 0.80 for the best logistic regression (0.64 vs 0.61 on the bank’s data). On 12 months of real card data, DIC chose two clusters: one where utilization falls over the year, and one where it climbs toward the limit and defaults more often (58% vs 42%).',
             ],
             docs: [
               { img: '/docs/pages/thesis-slide-9.webp', caption: 'The model, LACSC 2021 talk', href: '/docs/LACSC_2021_slides.pdf#page=9' },
@@ -412,7 +412,7 @@ export const content = {
         { lane: 'work', from: 2017, to: 2020, label: 'Interbank', org: 'Interbank', place: 'Lima', role: 'Data Scientist', note: 'IFRS 9 expected credit loss for ~3M cards and a S/ 60B loan book; Monte Carlo loss simulation; origination models.', goto: 'ifrs9', logo: 'interbank.svg' },
         { lane: 'edu', from: 2018, to: 2019.99, label: 'MS Stats', org: 'PUCP', place: 'Lima', role: 'MS in Statistics, summa cum laude', note: 'Full-tuition scholarship. Bayesian thesis on credit-card utilization, presented at LACSC 2021.', logo: 'pucp.png' },
         { lane: 'work', from: 2020, to: 2022, label: 'RappiBank', org: 'RappiBank', place: 'Lima', role: 'Machine Learning Engineer, founding team', note: 'Digital bank of Rappi and Interbank. The bank’s first origination model (published) and real-time fraud detection.', goto: 'origination', logo: 'rappi.png' },
-        { lane: 'work', from: 2022, to: 2026.4, label: 'Duppla', org: 'Duppla', place: 'Bogotá', role: 'Founding Engineer, first employee', note: 'Series A fintech. Built the home valuation ensemble over ~1M Bogotá homes, the core Python platform on GCP and AWS, and an AI document engine that cut legal review from 40 to 3 hours per deal. Subject of an HBS case study.', goto: 'docAi', logo: 'duppla.png' },
+        { lane: 'work', from: 2022.17, to: 2026.55, label: 'Duppla', org: 'Duppla', place: 'Bogotá', role: 'Founding Engineer, first employee', note: 'Series A fintech. Built the home valuation ensemble over ~1M Bogotá homes, the core Python platform on GCP and AWS, and an AI document engine that cut legal review from 40 to 3 hours per deal. Subject of an HBS case study.', goto: 'docAi', logo: 'duppla.png' },
         { lane: 'teach', from: 2022, to: 2024.99, label: 'Professor', org: 'PUCP', place: 'Lima', role: 'Adjunct Professor (part-time)', note: 'Designed the Computational Statistics course in R and Python for 200+ students; sections averaged 15.45/20 vs a 13.41 course average, and a student Net Promoter Score of 98, highest in the faculty.', logo: 'pucp.png' },
         { lane: 'side', from: 2020, to: 2021, label: 'Thesis', org: 'PUCP', place: 'Lima', role: 'MS thesis: Bayesian clusters of credit-card utilization', note: 'Defended in 2020, summa cum laude; presented at the Latin American Conference on Statistical Computing 2021. It beat logistic regression out of sample.', goto: 'thesis', logo: 'pucp.png' },
         { lane: 'side', from: 2021, to: 2022, label: 'Paper', org: 'Expert Systems with Applications', place: 'Elsevier', role: 'Super-App Behavioral Patterns in Credit Risk Models', note: 'Published 2021 from the RappiBank origination work; 100+ citations, validated on 80,000 users in two countries.', goto: 'origination' },
@@ -490,7 +490,7 @@ export const content = {
       credentials: ['Candidato MS/MBA en Harvard, 2028', 'Maestría en Estadística, summa cum laude', 'Bachiller en Física, magna cum laude'],
       role: 'Investigación cuantitativa y trading | Machine Learning',
       pitch:
-        'Le pongo precio al riesgo con estadística: probabilidad de default, pérdida crediticia esperada, valor de viviendas, cuotas mal valoradas. Luego llevo los modelos a producción y construyo los sistemas que los operan.',
+        'He publicado investigación en riesgo de crédito (100+ citas), escrito una tesis de modelación bayesiana, llevado a producción modelos de pricing, fraude y crédito en tiempo real, y construido un motor automático de arbitraje operado con dinero real.',
       seeking: 'Busco prácticas de verano 2027 en investigación cuantitativa y trading',
       cv: 'Descargar CV',
       viz: {
@@ -656,8 +656,8 @@ export const content = {
         {
           viz: 'thesis',
           vizLabels: { title: 'Trayectorias de uso de tarjeta', raw: 'Sin agrupar', clustered: 'Agrupadas', month: 'm', cluster: 'Clúster', defaultRate: 'tasa de default', note: 'Trayectorias sintéticas con la misma estructura que los datos de la tesis' },
-          headline: 'Superó al logit fuera de muestra',
-          short: 'Un modelo bayesiano que agrupa trayectorias de uso de tarjeta a 12 meses y predice el default según el grupo. MCMC en JAGS.',
+          headline: 'AUC 0.86 vs 0.80 del logit',
+          short: 'Modelos beta mixtos inflados en cero y uno, con clusters latentes, modelan juntos el uso de tarjeta a 12 meses y el default. MCMC en JAGS, elegido por DIC.',
           kind: 'Tesis de maestría · Charla LACSC 2021',
           cardTitle: 'Clustering bayesiano de trayectorias de tarjeta para predecir el default',
           title: 'Jointly modelling cluster-dependent profiles of fractional and binary variables from a Bayesian point of view',
@@ -669,7 +669,7 @@ export const content = {
             story: [
               'Los bancos suelen predecir el default con una regresión logística sobre una foto del cliente. Pero el ratio de utilización de la tarjeta se observa cada mes, y su tendencia y forma tienen información. Además es difícil de modelar: vive en [0, 1] y muchas veces vale exactamente 0 (tarjeta sin uso) o 1 (línea copada).',
               'Propuse un modelo bayesiano conjunto. Los clientes pertenecen a clusters latentes; dentro de cada cluster la utilización mensual sigue una regresión beta inflada en la media con un efecto aleatorio por cliente, y la probabilidad de default depende del cluster. Un cliente nuevo se evalúa ponderando la tasa de default de cada cluster según qué tan bien encaja su trayectoria. Estimado por MCMC en JAGS.',
-              'En simulación recuperó los parámetros verdaderos, mientras que el truco habitual de comprimir los datos a (0, 1) no lo hizo, y su AUC fuera de muestra fue 0.85 frente a 0.73 de la regresión logística. Con 12 meses de datos reales de tarjetas, el DIC eligió dos clusters: uno donde la utilización baja durante el año y otro donde sube hacia el límite y cae más en default (58% vs 42%).',
+              'En simulación recuperó los parámetros verdaderos, mientras que el truco habitual de comprimir los datos a (0, 1) no lo hizo, y su AUC fuera de muestra fue 0.86 frente a 0.80 de la mejor regresión logística (0.64 vs 0.61 con los datos del banco). Con 12 meses de datos reales de tarjetas, el DIC eligió dos clusters: uno donde la utilización baja durante el año y otro donde sube hacia el límite y cae más en default (58% vs 42%).',
             ],
             docs: [
               { img: '/docs/pages/thesis-slide-9.webp', caption: 'El modelo, charla en LACSC 2021', href: '/docs/LACSC_2021_slides.pdf#page=9' },
@@ -789,7 +789,7 @@ export const content = {
         { lane: 'work', from: 2017, to: 2020, label: 'Interbank', org: 'Interbank', place: 'Lima', role: 'Data Scientist', note: 'Pérdida crediticia esperada IFRS 9 para ~3M tarjetas y una cartera de S/ 60 mil M; simulación Monte Carlo de pérdidas; modelos de originación.', goto: 'ifrs9', logo: 'interbank.svg' },
         { lane: 'edu', from: 2018, to: 2019.99, label: 'Maestría', org: 'PUCP', place: 'Lima', role: 'Maestría en Estadística, summa cum laude', note: 'Beca completa. Tesis bayesiana sobre uso de tarjetas de crédito, presentada en LACSC 2021.', logo: 'pucp.png' },
         { lane: 'work', from: 2020, to: 2022, label: 'RappiBank', org: 'RappiBank', place: 'Lima', role: 'Machine Learning Engineer, equipo fundador', note: 'Banco digital de Rappi e Interbank. Primer modelo de originación del banco (publicado) y detección de fraude en tiempo real.', goto: 'origination', logo: 'rappi.png' },
-        { lane: 'work', from: 2022, to: 2026.4, label: 'Duppla', org: 'Duppla', place: 'Bogotá', role: 'Founding Engineer, primer empleado', note: 'Fintech en Serie A. Construí el ensamble de valoración sobre ~1M viviendas en Bogotá, la plataforma central en Python sobre GCP y AWS, y un motor de documentos con IA que redujo la revisión legal de 40 a 3 horas por operación. Caso de estudio de HBS.', goto: 'docAi', logo: 'duppla.png' },
+        { lane: 'work', from: 2022.17, to: 2026.55, label: 'Duppla', org: 'Duppla', place: 'Bogotá', role: 'Founding Engineer, primer empleado', note: 'Fintech en Serie A. Construí el ensamble de valoración sobre ~1M viviendas en Bogotá, la plataforma central en Python sobre GCP y AWS, y un motor de documentos con IA que redujo la revisión legal de 40 a 3 horas por operación. Caso de estudio de HBS.', goto: 'docAi', logo: 'duppla.png' },
         { lane: 'teach', from: 2022, to: 2024.99, label: 'Profesor', org: 'PUCP', place: 'Lima', role: 'Profesor adjunto (tiempo parcial)', note: 'Diseñé el curso de Estadística Computacional en R y Python para más de 200 estudiantes; mis horarios promediaron 15.45/20 frente a un promedio del curso de 13.41, y un Net Promoter Score estudiantil de 98, el más alto de la facultad.', logo: 'pucp.png' },
         { lane: 'side', from: 2020, to: 2021, label: 'Tesis', org: 'PUCP', place: 'Lima', role: 'Tesis de maestría: grupos bayesianos de uso de tarjetas', note: 'Sustentada en 2020, summa cum laude; presentada en la Conferencia Latinoamericana de Computación Estadística 2021. Superó a la regresión logística fuera de muestra.', goto: 'thesis', logo: 'pucp.png' },
         { lane: 'side', from: 2021, to: 2022, label: 'Paper', org: 'Expert Systems with Applications', place: 'Elsevier', role: 'Super-App Behavioral Patterns in Credit Risk Models', note: 'Publicado en 2021 a partir del modelo de originación de RappiBank; 100+ citas, validado con 80,000 usuarios en dos países.', goto: 'origination' },
