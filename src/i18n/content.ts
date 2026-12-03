@@ -36,6 +36,8 @@ export interface Publication {
   /** card copy: a headline result and a two-line summary; the full text opens in the dialog */
   headline: string;
   short: string;
+  /** shorter title for the card when the full one is too long; the dialog keeps the full title */
+  cardTitle?: string;
   title: string;
   authors: string;
   venue: string;
@@ -280,6 +282,7 @@ export const content = {
           headline: 'Beat logit out of sample',
           short: 'A Bayesian model that clusters 12-month credit-card utilization paths and predicts default from the cluster. MCMC in JAGS.',
           kind: 'MS thesis · LACSC 2021 talk',
+          cardTitle: 'Bayesian clustering of credit-card paths to predict default',
           title: 'Jointly modelling cluster-dependent profiles of fractional and binary variables from a Bayesian point of view',
           authors: authorsBayes,
           venue: 'MS Statistics, PUCP (2020), summa cum laude',
@@ -656,6 +659,7 @@ export const content = {
           headline: 'Superó al logit fuera de muestra',
           short: 'Un modelo bayesiano que agrupa trayectorias de uso de tarjeta a 12 meses y predice el default según el grupo. MCMC en JAGS.',
           kind: 'Tesis de maestría · Charla LACSC 2021',
+          cardTitle: 'Clustering bayesiano de trayectorias de tarjeta para predecir el default',
           title: 'Jointly modelling cluster-dependent profiles of fractional and binary variables from a Bayesian point of view',
           authors: authorsBayes,
           venue: 'Maestría en Estadística, PUCP (2020), summa cum laude',

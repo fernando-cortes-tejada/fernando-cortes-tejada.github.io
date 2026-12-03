@@ -31,7 +31,7 @@ const cards: Card[] = ORDER.map((key) => {
   const p = t.projects.find((x) => x.id === key);
   if (p) return { key, kind: 'project', eyebrow: `${p.org} · ${p.years}`, title: p.title, headline: p.headline, teaser: p.teaser, links: p.links ?? [], out: outLinks(p.links ?? []) };
   const r = research.items.find((x) => x.viz === key)!;
-  return { key, kind: 'pub', eyebrow: r.kind, title: r.title, headline: r.headline, teaser: r.short, links: r.links, out: outLinks(r.links) };
+  return { key, kind: 'pub', eyebrow: r.kind, title: r.cardTitle ?? r.title, headline: r.headline, teaser: r.short, links: r.links, out: outLinks(r.links) };
 });
 
 // small static previews drawn at build time; the interactive versions open in the dialog
